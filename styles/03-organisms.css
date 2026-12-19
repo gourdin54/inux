@@ -1,0 +1,274 @@
+/* ==========================================================================
+   iNUX Design System — 03 · ORGANISMES (Organisms)
+   ==========================================================================
+   Les organismes assemblent des molécules et atomes en blocs complets :
+   panneau de verre (.pan), dock Liquid Glass (.appbar.lg27), en-tête (.hd),
+   feuille modale (.sheet), pop-ups du dock (.ipw, #inxpw, #inxai, #inxvol),
+   palette Spotlight (.ospan), widget écran verrouillé (.glw), toast (.toast).
+   ========================================================================== */
+
+/* --- 1. Panneau de verre Obsidian Depth (.pan) --- */
+.pan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: var(--ob-r);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 45%),
+    rgba(12, 14, 20, 0.46);
+  border: 1px solid var(--ob-line);
+  -webkit-backdrop-filter: var(--ob-blur);
+  backdrop-filter: var(--ob-blur);
+  box-shadow: var(--ob-shadow), var(--ob-inset);
+}
+
+/* --- 2. En-tête de page (.hd) --- */
+.hd {
+  padding: 14px 0 16px;
+}
+.htop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ttl { display: flex; align-items: center; gap: 14px; }
+.eyebrow { font-size: 13px; color: var(--ob-ink3); font-weight: 500; }
+.hd h1 {
+  margin: 2px 0 0;
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.ctrl { display: flex; align-items: center; gap: 10px; }
+
+/* --- 3. Dock Liquid Glass (.appbar.lg27) --- */
+.appbar-demo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.appbar-demo .abg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+    rgba(12, 14, 20, 0.6);
+  border: 1px solid var(--ob-line-hi);
+  -webkit-backdrop-filter: var(--ob-blur);
+  backdrop-filter: var(--ob-blur);
+  box-shadow: var(--ob-inset), 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+.appbar-demo .ab-home {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  justify-content: center;
+}
+.appbar-demo .ab-ai {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  justify-content: center;
+}
+.appbar-demo .ab-mid {
+  position: relative;
+  border-radius: 22px;
+  padding: 5px;
+  gap: 2px;
+}
+.appbar-demo .ab-ind {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 52px;
+  height: 46px;
+  border-radius: 17px;
+  background: linear-gradient(180deg, rgba(74, 149, 255, 0.28), rgba(74, 149, 255, 0.12));
+  box-shadow: inset 0 0 0 1px rgba(74, 149, 255, 0.45);
+  transition: transform 0.38s cubic-bezier(0.3, 1.3, 0.4, 1);
+  pointer-events: none;
+}
+.appbar-demo .ab-mid button {
+  position: relative;
+  z-index: 2;
+  width: 52px;
+  height: 46px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.88);
+}
+.appbar-demo .ab-mid button[aria-current="page"] { color: var(--c, #fff); }
+.appbar-demo .ab-mid svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.appbar-demo .gsep {
+  width: 1.5px;
+  height: 26px;
+  margin: 0 5px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* --- 4. Feuille modale / Bottom Sheet (.sheet) --- */
+.sheet-preview {
+  width: 100%;
+  border-radius: 26px;
+  padding: 14px 18px 18px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05) 40%),
+    rgba(24, 26, 34, 0.78);
+  border: 1px solid var(--ob-line-hi);
+  box-shadow: var(--ob-shadow);
+}
+.shead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.shead b { font-size: 18px; font-weight: 700; }
+.shead button { color: var(--ob-blue); font-size: 15px; padding: 4px 6px; }
+.shead .ok { font-weight: 700; }
+
+/* --- 5. Pop-up Dock (.ipw) & Pop-up Volume (#inxvol) --- */
+.ipw-card {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(165deg, rgba(255, 250, 244, 0.16), rgba(255, 250, 244, 0.05) 50%),
+    rgba(28, 26, 30, 0.78);
+  border: 1px solid var(--ob-line-hi);
+  box-shadow: inset 1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.45), 0 24px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.iph { display: flex; align-items: center; gap: 10px; padding: 14px 16px 8px; }
+.iph i {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--c, var(--ob-blue));
+}
+.iph i svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.iph h3 { margin: 0; font-size: 16px; font-weight: 700; flex: 1; }
+.iph small { color: rgba(255, 255, 255, 0.6); font-size: 13px; }
+.ipgo {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--c, var(--ob-blue));
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vol-card {
+  width: 96px;
+  padding: 14px 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(255, 250, 244, 0.16), rgba(255, 250, 244, 0.05) 50%),
+    rgba(28, 26, 30, 0.82);
+  border: 1px solid var(--ob-line-hi);
+}
+.vol-card .vpv { font-size: 15px; font-weight: 700; }
+.vol-card .vpt {
+  position: relative;
+  width: 44px;
+  height: 120px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+.vol-card .vpt-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--p, 65%);
+  background: #fff;
+  transition: height 0.08s;
+}
+.vol-card input[type="range"] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 44px;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  opacity: 0;
+  cursor: ns-resize;
+}
+
+/* --- 6. Widget Écran Verrouillé (.glw) --- */
+.glw {
+  width: 100%;
+  max-width: 300px;
+  height: 108px;
+  padding: 14px 18px;
+  border-radius: var(--ob-r);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: linear-gradient(180deg, var(--ob-glass-hi), rgba(255, 255, 255, 0.015)), var(--ob-glass);
+  border: 1px solid var(--ob-line);
+  box-shadow: var(--ob-shadow), var(--ob-inset);
+}
+.glw em { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--ob-ink3); }
+.glw b { font-size: 18px; font-weight: 650; margin-top: auto; }
+.glw span { font-size: 13.5px; color: var(--ob-ink2); }
+
+/* --- 7. Toast & Barre d'exemples --- */
+.toast-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 20px;
+  background: rgba(28, 30, 38, 0.9);
+  border: 1px solid var(--ob-line-hi);
+  box-shadow: var(--ob-shadow);
+  color: #fff;
+  font-size: 14px;
+}
+.toast-demo button { font-weight: 700; color: var(--ob-blue); padding: 4px 10px; border-radius: 12px; }
+.toast-demo button:hover { background: rgba(74, 149, 255, 0.16); }
+
+.inuxbar-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 20px;
+  background: rgba(40, 40, 44, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #c7c7cc;
+  font-size: 13px;
+}
+.inuxbar-demo span { padding-left: 8px; }
+.inuxbar-demo button {
+  border-radius: 14px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+.inuxbar-demo button:hover { background: rgba(255, 255, 255, 0.22); }
