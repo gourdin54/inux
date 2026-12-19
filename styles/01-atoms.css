@@ -1,0 +1,403 @@
+/* ==========================================================================
+   iNUX Design System — 01 · ATOMES (Atoms)
+   ==========================================================================
+   Les atomes sont les plus petites briques indivisibles de l'interface :
+   boutons, pastilles d'icônes, badges, puces, interrupteurs, cases à cocher,
+   champs texte, orbe IA animée.
+   ========================================================================== */
+
+/* --- 1. Boutons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--ob-r-sm);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--ob-blue);
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.14s ease, background 0.2s;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.15); }
+.btn:active { transform: scale(0.96); }
+.btn.wide { width: 100%; min-height: 44px; font-size: 15px; }
+
+.pillbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  color: var(--r);
+  font-weight: 600;
+  font-size: 14px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
+    var(--ob-glass);
+  -webkit-backdrop-filter: var(--ob-blur);
+  backdrop-filter: var(--ob-blur);
+  border: 1px solid var(--ob-line);
+  box-shadow: var(--ob-inset);
+  transition: transform 0.14s ease, background 0.2s;
+}
+.pillbtn:hover { background: rgba(255, 255, 255, 0.14); }
+.pillbtn:active { transform: scale(0.96); }
+
+.act {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.2s, transform 0.14s ease;
+}
+.act:hover { background: rgba(255, 255, 255, 0.2); }
+.act:active { transform: scale(0.96); }
+
+.fxb {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: none;
+  transition: background 0.18s, transform 0.25s var(--spring);
+}
+.fxb svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fxb:hover { background: rgba(255, 255, 255, 0.12); }
+.fxb:active { transform: scale(0.9); }
+.fxb[aria-pressed="true"] { background: rgba(255, 255, 255, 0.18); }
+
+.wbx {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.wbx:hover { background: rgba(255, 255, 255, 0.18); }
+.wbx.p { background: #fff; color: #111; }
+.wbx.p:hover { background: #e9e9ee; }
+.wbx.r { color: #ff7a70; }
+
+.fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 20px;
+  border-radius: 30px;
+  background: linear-gradient(160deg, rgba(80, 170, 255, 0.95), rgba(10, 132, 255, 0.85));
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 30px rgba(10, 132, 255, 0.45);
+  transition: transform 0.14s ease;
+}
+.fab svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.fab:active { transform: scale(0.94); }
+
+.del {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 69, 58, 0.12);
+  color: var(--ob-red);
+  font-size: 15px;
+  font-weight: 600;
+}
+.del:hover { background: rgba(255, 69, 58, 0.2); }
+
+/* --- 2. Pastilles & Icônes --- */
+.ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c, var(--ob-blue));
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 12px color-mix(in srgb, var(--c, var(--ob-blue)) 45%, transparent);
+}
+.ico svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #000;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oav {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--c, var(--ob-blue));
+  color: #000;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  flex: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 4px 12px color-mix(in srgb, var(--c, var(--ob-blue)) 35%, transparent);
+}
+
+.wbf {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--c, var(--ob-blue));
+  color: #000;
+  display: grid;
+  place-items: center;
+  font: 800 13px/1 var(--font);
+  flex: none;
+}
+
+/* --- 3. Badges, Pills & Puces (Chips) --- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-weight: 600;
+  font-size: 13px;
+  background: rgba(48, 209, 88, 0.16);
+  color: var(--g);
+}
+.pill.neg { background: rgba(255, 69, 58, 0.16); color: var(--r); }
+.pill.flat { background: rgba(255, 255, 255, 0.08); color: var(--mut); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ob-ink);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s;
+}
+.chip .cdot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.chip[aria-pressed="true"] {
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.gver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px/1 var(--font);
+  color: #fff;
+}
+.gver b {
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+}
+.gver .gvb {
+  opacity: 0.6;
+  font-weight: 500;
+}
+
+.sync {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--ob-ink2);
+  background: var(--ob-glass);
+  border: 1px solid var(--ob-line);
+}
+.sync i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.sync.ok i { background: var(--g); }
+
+.inx-kbd {
+  font: 600 11px/1 var(--font);
+  color: var(--ob-ink2);
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--ob-line-hi);
+}
+
+/* --- 4. Contrôles de formulaire --- */
+.rchk {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex: none;
+  border: 2px solid #636366;
+  background: none;
+  position: relative;
+  transition: transform 0.18s var(--spring), background 0.2s, border-color 0.2s;
+}
+.rchk:hover { border-color: var(--ob-amber); }
+.rchk:active { transform: scale(0.85); }
+.rchk.late { border-color: var(--r); }
+.rchk[aria-pressed="true"] {
+  background: var(--ob-amber);
+  border-color: var(--ob-amber);
+}
+.rchk[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid #000;
+  border-width: 0 2.4px 2.4px 0;
+  transform: rotate(45deg);
+}
+
+.inx-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 51px;
+  height: 31px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.inx-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s var(--ob-ease);
+}
+.inx-switch:checked { background: var(--g); }
+.inx-switch:checked::after { transform: translateX(20px); }
+
+.search {
+  background: rgba(255, 255, 255, 0.08);
+  border: 0;
+  border-radius: var(--ob-r-sm);
+  padding: 8px 12px;
+  font-size: 14px;
+  min-height: 36px;
+  outline: none;
+}
+.search:focus { box-shadow: inset 0 0 0 1.5px var(--ob-blue); }
+
+/* --- 5. Orbe IA animée (dessin original iNUX) --- */
+.inxorb {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 55%, #1b1530, #07060c 75%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 0 12px rgba(140, 110, 255, 0.45);
+  isolation: isolate;
+}
+.inxorb i {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  animation: inxspin 6s linear infinite;
+}
+.inxorb i:nth-child(1) {
+  background: radial-gradient(circle at 30% 35%, #ff8a3d 0, transparent 42%);
+}
+.inxorb i:nth-child(2) {
+  background: radial-gradient(circle at 70% 40%, #5e8bff 0, transparent 45%);
+  animation-duration: 8s;
+  animation-direction: reverse;
+}
+.inxorb i:nth-child(3) {
+  background: radial-gradient(circle at 50% 75%, #c86bff 0, transparent 42%);
+  animation-duration: 10s;
+}
+.inxorb b {
+  position: absolute;
+  left: 18%;
+  top: 10%;
+  width: 45%;
+  height: 28%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  filter: blur(0.6px);
+}
+@keyframes inxspin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- 6. Icône de barre d'état (.sti) --- */
+.sti {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: transform 0.18s var(--ob-ease), filter 0.18s;
+}
+.sti:hover { transform: translateY(-2px); filter: brightness(1.15); }
+.sti svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sti svg .dot { fill: #fff; stroke: none; }
+.sti.mute .sl { stroke: var(--r); stroke-width: 2.6; }

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>iNUX · Grille de composants Atomic Design</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/inux-logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/inux-icon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/inux-icon-180.png">
+  <link rel="stylesheet" href="styles/00-tokens.css">
+  <link rel="stylesheet" href="styles/01-atoms.css">
+  <link rel="stylesheet" href="styles/02-molecules.css">
+  <link rel="stylesheet" href="styles/03-organisms.css">
+  <link rel="stylesheet" href="styles/04-templates.css">
+</head>
+<body class="ds-bg">
+<div class="ds-shell">
+
+  <!-- EN-TÊTE -->
+  <header class="ds-hero">
+    <div class="ds-brand">
+      <img src="assets/icons/inux-logo.svg" alt="Logo iNUX">
+      <div>
+        <h1>iNUX · Grille Atomic Design</h1>
+        <p>
+          Catalogue interactif des briques visuelles extraites d'<code>index.html</code> (thème <strong>Obsidian Depth · Alpha 0.2.3</strong>),
+          organisé des <strong>Tokens</strong> jusqu'aux <strong>Pages</strong> pour faciliter la maintenance sans outil de build.
+        </p>
+      </div>
+    </div>
+    <div class="ds-hero-actions">
+      <div class="gver" title="Obsidian Depth"><span>Alpha</span><b>0.2.3</b><span class="gvb">Atomic Design</span></div>
+      <a class="wbx" href="index.html">Ouvrir iNUX</a>
+    </div>
+  </header>
+
+  <!-- RÉSUMÉ D'AUDIT -->
+  <section class="ds-stats" aria-label="Bilan de l'extraction">
+    <div class="sbox" style="--c:var(--ob-blue)">
+      <span class="sl2">Niveaux Atomic</span>
+      <b>6</b>
+      <small style="color:var(--ob-ink3)">Tokens → Pages</small>
+    </div>
+    <div class="sbox" style="--c:var(--g)">
+      <span class="sl2">Feuilles CSS</span>
+      <b>10</b>
+      <small style="color:var(--ob-ink3)">5 Atomic + 5 App dans styles/</small>
+    </div>
+    <div class="sbox" style="--c:var(--o)">
+      <span class="sl2">Scripts JS</span>
+      <b>8</b>
+      <small style="color:var(--ob-ink3)">rangés dans js/</small>
+    </div>
+    <div class="sbox" style="--c:var(--pu)">
+      <span class="sl2">Pages actives</span>
+      <b>9</b>
+      <small style="color:var(--ob-ink3)">+ 3 vestiges masqués</small>
+    </div>
+  </section>
+
+  <!-- BARRE DE FILTRES -->
+  <div class="ds-toolbar" role="region" aria-label="Filtrer la grille">
+    <div class="ds-tabs" id="dsTabs" role="group" aria-label="Niveau Atomic Design">
+      <button type="button" class="ds-tab" data-filter="all" aria-pressed="true">Tout voir</button>
+      <button type="button" class="ds-tab" data-filter="tokens" aria-pressed="false">0 · Tokens</button>
+      <button type="button" class="ds-tab" data-filter="atoms" aria-pressed="false">1 · Atomes</button>
+      <button type="button" class="ds-tab" data-filter="molecules" aria-pressed="false">2 · Molécules</button>
+      <button type="button" class="ds-tab" data-filter="organisms" aria-pressed="false">3 · Organismes</button>
+      <button type="button" class="ds-tab" data-filter="templates" aria-pressed="false">4 · Templates</button>
+      <button type="button" class="ds-tab" data-filter="pages" aria-pressed="false">5 · Pages</button>
+    </div>
+    <input type="search" class="search ds-search" id="dsSearch" placeholder="Rechercher un composant (.pan, bouton, dock…)" aria-label="Rechercher un composant">
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 0 · TOKENS                                                          -->
+  <!-- =================================================================== -->
+  <section class="ds-section" data-section="tokens">
+    <div class="ds-sec-head">
+      <h2><span class="ds-level" style="--lc:var(--t)">Niveau 0</span> Tokens &amp; Fondations</h2>
+      <p>Les variables CSS communes (couleurs, verre fumé, rayons, ombres) définies dans <code>styles/00-tokens.css</code>.</p>
+    </div>
+
+    <div class="ds-grid">
+      <article class="ds-card wide" data-keywords="tokens couleurs palette obsidian depth accents">
+        <div class="ds-card-top">
+          <h3>Palette Obsidian Depth &amp; Accents iOS</h3>
+          <code>:root --ob-* / --g --r --bl</code>
+        </div>
+        <div class="ds-stage">
+          <div class="ds-swatches">
+            <div class="ds-swatch"><i style="background:#030406"></i><div><b>--ob-bg</b><small>#030406</small></div></div>
+            <div class="ds-swatch"><i style="background:#f3f5f9"></i><div><b>--ob-ink</b><small>#f3f5f9</small></div></div>
+            <div class="ds-swatch"><i style="background:#4a95ff"></i><div><b>--ob-blue</b><small>#4a95ff</small></div></div>
+            <div class="ds-swatch"><i style="background:#ff9a3c"></i><div><b>--ob-amber</b><small>#ff9a3c</small></div></div>
+            <div class="ds-swatch"><i style="background:#34d17a"></i><div><b>--ob-green</b><small>#34d17a</small></div></div>
+            <div class="ds-swatch"><i style="background:#ff5a4e"></i><div><b>--ob-red</b><small>#ff5a4e</small></div></div>
+            <div class="ds-swatch"><i style="background:#30d158"></i><div><b>--g (Revenus)</b><small>#30d158</small></div></div>
+            <div class="ds-swatch"><i style="background:#ff453a"></i><div><b>--r (Dépenses)</b><small>#ff453a</small></div></div>
+            <div class="ds-swatch"><i style="background:#64d2ff"></i><div><b>--t (Épargne)</b><small>#64d2ff</small></div></div>
+            <div class="ds-swatch"><i style="background:#ffd60a"></i><div><b>--y (Notes)</b><small>#ffd60a</small></div></div>
+            <div class="ds-swatch"><i style="background:#bf5af2"></i><div><b>--pu (Mesures)</b><small>#bf5af2</small></div></div>
+            <div class="ds-swatch"><i style="background:#ff375f"></i><div><b>--p (Santé)</b><small>#ff375f</small></div></div>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Au lieu d'écrire des couleurs en dur partout dans le HTML, modifie une seule variable dans <code>00-tokens.css</code> pour rethémer tout iNUX.</p>
+          <button type="button" class="ds-copy">Copier CSS</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="verre glass blur surface rayon shadow">
+        <div class="ds-card-top">
+          <h3>Matériaux Verre Fumé &amp; Liquid Glass</h3>
+          <code>--ob-glass / --lg-fill</code>
+        </div>
+        <div class="ds-stage">
+          <div class="pan" style="flex:1;min-width:140px;padding:14px">
+            <strong>Obsidian Glass</strong>
+            <small style="color:var(--ob-ink3)">--ob-glass + --ob-blur</small>
+          </div>
+          <div class="abg" style="padding:14px 18px;border-radius:20px;background:var(--lg-fill);box-shadow:var(--lg-rim),var(--lg-drop)">
+            <strong>Liquid Glass</strong>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Deux surfaces complémentaires : verre sombre fumé pour les cartes, verre brillant pour le dock flottant.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="typographie font tabular-nums clamp">
+        <div class="ds-card-top">
+          <h3>Typographie &amp; Chiffres alignés</h3>
+          <code>--font / tabular-nums</code>
+        </div>
+        <div class="ds-stage col" style="align-items:flex-start;gap:6px">
+          <span class="eyebrow">EYEBROW · VENDREDI 19 DÉCEMBRE</span>
+          <strong style="font-size:28px;letter-spacing:-.025em;line-height:1.1">Titre principal (H1)</strong>
+          <span style="font-size:24px;font-weight:700;color:var(--g)">+ 1 420,50 €</span>
+          <span style="font-size:13px;color:var(--ob-ink2)">Les montants utilisent <code>tabular-nums</code> pour rester alignés en colonne.</span>
+        </div>
+        <div class="ds-card-foot">
+          <p>Police système Apple / Inter sans aucun téléchargement externe.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 1 · ATOMES                                                          -->
+  <!-- =================================================================== -->
+  <section class="ds-section" data-section="atoms">
+    <div class="ds-sec-head">
+      <h2><span class="ds-level" style="--lc:var(--g)">Niveau 1</span> Atomes</h2>
+      <p>Les plus petits éléments d'interface : impossibles à découper davantage sans perdre leur sens.</p>
+    </div>
+
+    <div class="ds-grid">
+      <article class="ds-card" data-keywords="bouton btn pillbtn act wbx fab del">
+        <div class="ds-card-top">
+          <h3>Boutons d'action</h3>
+          <code>.btn .pillbtn .act .wbx .fab</code>
+        </div>
+        <div class="ds-stage">
+          <button type="button" class="btn">Budget mensuel</button>
+          <button type="button" class="pillbtn">Aujourd'hui</button>
+          <button type="button" class="act">+ Mouvement</button>
+          <button type="button" class="wbx p">Principal</button>
+          <button type="button" class="fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Opération</span></button>
+        </div>
+        <div class="ds-card-foot">
+          <p>Chaque variante a un rôle précis : secondaire (<code>.btn</code>), date (<code>.pillbtn</code>), action carte (<code>.act</code>), flottant (<code>.fab</code>).</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="icone pastille avatar ico oav wbf">
+        <div class="ds-card-top">
+          <h3>Pastilles d'icônes &amp; Avatars</h3>
+          <code>.ico .oav .wbf</code>
+        </div>
+        <div class="ds-stage">
+          <span class="ico" style="--c:var(--bl)"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-5.5h-5V20H4z"/></svg></span>
+          <span class="ico" style="--c:var(--g)"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          <span class="ico" style="--c:var(--r)"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>
+          <span class="ico" style="--c:#ff375f"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>
+          <span class="oav" style="--c:var(--o)">C</span>
+          <span class="wbf" style="--c:var(--t)">W</span>
+        </div>
+        <div class="ds-card-foot">
+          <p>Astuce clé du projet : il suffit de changer <code>style="--c:..."</code> sur la pastille pour lui donner sa couleur et son halo.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="badge pill gver sync kbd">
+        <div class="ds-card-top">
+          <h3>Badges, Pills &amp; Statut</h3>
+          <code>.pill .gver .sync .inx-kbd</code>
+        </div>
+        <div class="ds-stage">
+          <span class="pill">+12,4 %</span>
+          <span class="pill neg">-84,00 €</span>
+          <span class="pill flat">Stable</span>
+          <span class="sync ok"><i></i><span>Synchronisé</span></span>
+          <div class="gver"><span>Alpha</span><b>0.2.3</b></div>
+          <kbd class="inx-kbd">Ctrl+K</kbd>
+        </div>
+        <div class="ds-card-foot">
+          <p>Indicateurs visuels courts : variations chiffrées, état de synchro locale, version build et raccourci clavier.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="chip filtre categorie tag cliquable">
+        <div class="ds-card-top">
+          <h3>Puces de catégorie (Chips)</h3>
+          <code>.chip[aria-pressed]</code>
+        </div>
+        <div class="ds-stage" data-toggle-group="multi">
+          <button type="button" class="chip" aria-pressed="true"><i class="cdot" style="background:var(--g)"></i>Courses</button>
+          <button type="button" class="chip" aria-pressed="false"><i class="cdot" style="background:var(--o)"></i>Sorties</button>
+          <button type="button" class="chip" aria-pressed="false"><i class="cdot" style="background:var(--bl)"></i>Transport</button>
+          <button type="button" class="chip" aria-pressed="false"><i class="cdot" style="background:var(--pu)"></i>Santé</button>
+        </div>
+        <div class="ds-card-foot">
+          <p>Clique pour tester : l'état actif utilise l'attribut accessible <code>aria-pressed="true"</code>.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="checkbox switch interrupteur formulaire rchk inx-switch">
+        <div class="ds-card-top">
+          <h3>Cases rondes, Switch &amp; Champ</h3>
+          <code>.rchk .inx-switch .search</code>
+        </div>
+        <div class="ds-stage">
+          <button type="button" class="rchk" aria-pressed="false" aria-label="À faire"></button>
+          <button type="button" class="rchk" aria-pressed="true" aria-label="Fait"></button>
+          <button type="button" class="rchk late" aria-pressed="false" aria-label="En retard"></button>
+          <input type="checkbox" class="inx-switch" role="switch" checked aria-label="Toute la journée">
+          <input type="search" class="search" placeholder="Filtrer…" style="width:150px">
+        </div>
+        <div class="ds-card-foot">
+          <p>Contrôles interactifs : clique sur les cercles ou l'interrupteur pour voir les transitions.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="logo svg monogramme icone marque identite">
+        <div class="ds-card-top">
+          <h3>Logo vectoriel iNUX</h3>
+          <code>assets/icons/inux-logo.svg</code>
+        </div>
+        <div class="ds-stage" style="gap:24px">
+          <img src="assets/icons/inux-logo.svg" alt="Logo iNUX SVG" style="height:56px;width:auto;filter:drop-shadow(0 0 12px rgba(74,149,255,.45))">
+          <img src="assets/icons/inux-icon-192.png" alt="Icône PWA transparente" style="height:56px;width:56px">
+          <img src="assets/icons/inux-icon-180.png" alt="Icône iOS Obsidian Depth" style="height:56px;width:56px;border-radius:14px">
+        </div>
+        <div class="ds-card-foot">
+          <p>Monogramme vectoriel sans fond (1,2 Ko) décliné en icônes PWA transparentes et icône iOS.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="orbe ia animation inxorb sti status">
+        <div class="ds-card-top">
+          <h3>Orbe IA &amp; Icônes système</h3>
+          <code>.inxorb .sti</code>
+        </div>
+        <div class="ds-stage">
+          <span class="inxorb" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+          <span class="inxorb" style="width:38px;height:38px" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+          <button type="button" class="sti" title="Wi-Fi"><svg viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M7.5 13a7.5 7.5 0 0 1 9 0M10.5 16.5a3 3 0 0 1 3 0"/><circle class="dot" cx="12" cy="19.5" r="1.2"/></svg></button>
+          <button type="button" class="sti mute" title="Micro coupé"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg></button>
+        </div>
+        <div class="ds-card-foot">
+          <p>Sphère IA en pur CSS (3 dégradés en rotation) et icônes SVG légères de la barre d'état.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 2 · MOLÉCULES                                                       -->
+  <!-- =================================================================== -->
+  <section class="ds-section" data-section="molecules">
+    <div class="ds-sec-head">
+      <h2><span class="ds-level" style="--lc:var(--o)">Niveau 2</span> Molécules</h2>
+      <p>Des assemblages simples de 2 à 5 atomes qui remplissent une micro-fonction précise.</p>
+    </div>
+
+    <div class="ds-grid">
+      <article class="ds-card" data-keywords="entete carte chd titre icone chevron">
+        <div class="ds-card-top">
+          <h3>En-tête de carte</h3>
+          <code>.chd</code>
+        </div>
+        <div class="ds-stage col">
+          <div class="chd lnk" style="--c:var(--g);margin-bottom:0">
+            <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7.5h14a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7.5 16 4v3.5"/></svg></span>
+            <h3>Finances du mois</h3>
+            <small>décembre 2026</small>
+            <svg class="chv" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Grille CSS à 3 colonnes : pastille <code>.ico</code> sur 2 lignes, titre + sous-titre, et chevron ou bouton <code>.act</code>.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="tuile kpi sbox htile tdtile">
+        <div class="ds-card-top">
+          <h3>Tuiles KPI (Mini &amp; Gradient)</h3>
+          <code>.sbox .htile .tdtile</code>
+        </div>
+        <div class="ds-stage" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%">
+          <div class="sbox" data-lgo="apercu" style="--c:#0a84ff">
+            <span class="sl2">Solde total</span>
+            <b>2 480 €</b>
+          </div>
+          <button type="button" class="htile" style="--c:var(--g)" aria-pressed="true">
+            <div class="hth"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>Revenus</div>
+            <b>2 150 €</b>
+            <span class="hts2">+5 % vs nov.</span>
+          </button>
+        </div>
+        <div class="ds-card-foot">
+          <p><code>.sbox</code> sert sur l'Accueil ; <code>.htile</code> ajoute un halo radial <code>color-mix()</code> sur Finances et Santé.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="seg controle segmente nav periode">
+        <div class="ds-card-top">
+          <h3>Contrôle segmenté &amp; Navigation</h3>
+          <code>.seg .nav</code>
+        </div>
+        <div class="ds-stage">
+          <div class="seg" data-toggle-group="single" role="group" aria-label="Période">
+            <button type="button" aria-pressed="false">7 J</button>
+            <button type="button" aria-pressed="true">30 J</button>
+            <button type="button" aria-pressed="false">6 M</button>
+            <button type="button" aria-pressed="false">1 A</button>
+          </div>
+          <span class="nav">
+            <button type="button" aria-label="Précédent">‹</button>
+            <button type="button" aria-label="Suivant">›</button>
+          </span>
+        </div>
+        <div class="ds-card-foot">
+          <p>Permet de choisir une période de graphique ou de naviguer de mois en mois.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="operation liste ligne opr rr evr">
+        <div class="ds-card-top">
+          <h3>Lignes de liste (Opération, Rappel, Événement)</h3>
+          <code>.opr .rr .evr</code>
+        </div>
+        <div class="ds-stage col" style="gap:8px">
+          <div class="opr">
+            <span class="oav" style="--c:var(--o)">C</span>
+            <div class="ot"><span>Courses Carrefour</span><small>Aujourd'hui · Alimentation</small></div>
+            <b>-42,50 €</b>
+          </div>
+          <div class="rr">
+            <button type="button" class="rchk" aria-pressed="false" aria-label="Cocher"></button>
+            <div class="rt"><span>Rendre le dossier de stage</span><small>Demain · Important</small></div>
+          </div>
+          <div class="evr" style="--c:var(--bl)">
+            <i></i>
+            <div class="ot"><span>Réunion projet</span><small>11:00 – 12:00 · En visio</small></div>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>3 déclinaisons du même motif « pastille/barre + titre/sous-titre + valeur ».</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="tdadd wbs saisie recherche barre">
+        <div class="ds-card-top">
+          <h3>Barres de saisie &amp; recherche</h3>
+          <code>.tdadd .wbs</code>
+        </div>
+        <div class="ds-stage col">
+          <div class="tdadd">
+            <span class="tdplus">+</span>
+            <input type="text" placeholder="Nouvelle tâche…" aria-label="Nouvelle tâche">
+            <kbd class="inx-kbd">N</kbd>
+          </div>
+          <div class="wbs">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg>
+            <input type="search" placeholder="Rechercher ou saisir une adresse" aria-label="Adresse">
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Saisie rapide en ligne (Tâches) et barre capsule du Navigateur.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="calendrier glcal wcol semaine date">
+        <div class="ds-card-top">
+          <h3>Pastille Date &amp; Colonne Semaine</h3>
+          <code>.glcal .wcol</code>
+        </div>
+        <div class="ds-stage">
+          <div class="glcal"><i>DÉC</i><b>19</b></div>
+          <div class="wcol today" style="flex:1;min-width:150px">
+            <div class="wdh"><small>Sam</small><b>19</b></div>
+            <div class="wev" style="--c:var(--g)">09:00 Cours de maths</div>
+            <div class="wev" style="--c:var(--o)">18:30 Footing</div>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Utilisés respectivement sur l'écran verrouillé et dans la vue « Ta semaine » de l'Accueil.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 3 · ORGANISMES                                                      -->
+  <!-- =================================================================== -->
+  <section class="ds-section" data-section="organisms">
+    <div class="ds-sec-head">
+      <h2><span class="ds-level" style="--lc:var(--ob-blue)">Niveau 3</span> Organismes</h2>
+      <p>Des blocs autonomes et complexes qui structurent l'application : dock, panneaux, pop-ups, feuilles modales.</p>
+    </div>
+
+    <div class="ds-grid">
+      <article class="ds-card wide" data-keywords="dock appbar lg27 barre taches navigation">
+        <div class="ds-card-top">
+          <h3>Dock Liquid Glass + Sphère IA + Barre d'état</h3>
+          <code>nav.appbar.lg27 + #inxst</code>
+        </div>
+        <div class="ds-stage" style="justify-content:space-between;gap:16px">
+          <div class="appbar-demo" id="dsDockDemo">
+            <div class="abg ab-home">
+              <img src="assets/icons/inux-logo.svg" alt="Accueil" style="height:26px;width:auto">
+            </div>
+            <div class="abg ab-ai" title="IA">
+              <span class="inxorb" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+            </div>
+            <div class="abg ab-mid">
+              <i class="ab-ind" id="dsDockInd" aria-hidden="true"></i>
+              <button type="button" data-idx="0" aria-current="page" style="--c:#4aa8ff" title="Fichiers"><svg viewBox="0 0 24 24"><path d="M3.5 17.5v-11a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.5.7l1 1.2a2 2 0 0 0 1.5.7h5.4a2 2 0 0 1 2 2v8.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></button>
+              <button type="button" data-idx="1" style="--c:#64d2ff" title="Navigateur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.3 3.9 8.5s-1.3 6.1-3.9 8.5"/></svg></button>
+              <i class="gsep" aria-hidden="true"></i>
+              <button type="button" data-idx="2" style="--c:#30d158" title="Finances"><svg viewBox="0 0 24 24"><path d="M4 8.2V18.5A1.5 1.5 0 0 0 5.5 20H19a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 19 8H5.6A1.6 1.6 0 0 1 4 6.4 1.6 1.6 0 0 1 5.6 4.8H17V8"/></svg></button>
+              <button type="button" data-idx="3" style="--c:#ff453a" title="Calendrier"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15.5" rx="2.5"/><path d="M4 10h16M8.5 3v3.2M15.5 3v3.2"/></svg></button>
+              <button type="button" data-idx="4" style="--c:#ff375f" title="Santé"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.1a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></button>
+            </div>
+          </div>
+
+          <div class="inxst-pill" aria-label="Barre d'état">
+            <button type="button" class="sti" title="Wi-Fi"><svg viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M7.5 13a7.5 7.5 0 0 1 9 0M10.5 16.5a3 3 0 0 1 3 0"/><circle class="dot" cx="12" cy="19.5" r="1.2"/></svg></button>
+            <button type="button" class="sti" title="Bluetooth"><svg viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg></button>
+            <button type="button" class="sti" title="Volume"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 9.5a4 4 0 0 1 0 5"/></svg></button>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Clique sur les icônes du dock ci-dessus pour voir la pastille <code>.ab-ind</code> glisser d'une appli à l'autre.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="panneau carte pan rappels accueil">
+        <div class="ds-card-top">
+          <h3>Panneau de verre complet</h3>
+          <code>section.pan</code>
+        </div>
+        <div class="ds-stage col">
+          <section class="pan">
+            <div class="chd" style="--c:var(--o)">
+              <span class="ico"><svg viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/></svg></span>
+              <h3>Rappels</h3>
+              <small>2 à faire aujourd'hui</small>
+            </div>
+            <div class="rr">
+              <button type="button" class="rchk" aria-pressed="false" aria-label="Cocher"></button>
+              <div class="rt"><span>Acheter du lait et des pâtes</span><small>Aujourd'hui</small></div>
+            </div>
+            <div class="rr">
+              <button type="button" class="rchk" aria-pressed="true" aria-label="Cocher"></button>
+              <div class="rt"><span>Réviser le chapitre 4</span><small>17:00</small></div>
+            </div>
+          </section>
+        </div>
+        <div class="ds-card-foot">
+          <p>Assemble le conteneur verre <code>.pan</code>, l'en-tête <code>.chd</code> et des lignes <code>.rr</code>.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="sheet modale formulaire fields scrim">
+        <div class="ds-card-top">
+          <h3>Feuille modale (Bottom Sheet)</h3>
+          <code>.scrim > form.sheet</code>
+        </div>
+        <div class="ds-stage col">
+          <div class="sheet-preview">
+            <div class="shead">
+              <button type="button">Annuler</button>
+              <b>Nouvelle opération</b>
+              <button type="button" class="ok">OK</button>
+            </div>
+            <div class="fields">
+              <label>Libellé<input type="text" value="Cinéma Le Rex" aria-label="Libellé"></label>
+              <label>Montant<input type="text" value="-12,50 €" aria-label="Montant"></label>
+              <label class="sw">Récurrente<input type="checkbox" class="inx-switch" role="switch" aria-label="Récurrente"></label>
+            </div>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Utilisée pour les 6 modales d'ajout/édition (Opération, Événement, Rappel, Santé, Veille, Budget).</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="popup dock ipw volume inxvol">
+        <div class="ds-card-top">
+          <h3>Pop-up Dock &amp; Contrôle Volume</h3>
+          <code>.ipw + #inxvol</code>
+        </div>
+        <div class="ds-stage" style="flex-wrap:nowrap;align-items:stretch">
+          <div class="ipw-card">
+            <div class="iph" style="--c:#ffd60a">
+              <i><svg viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5V20H6z"/></svg></i>
+              <h3>Notes</h3>
+              <span class="ipgo">Ouvrir</span>
+            </div>
+            <div style="padding:4px 14px 14px;font-size:13.5px;color:var(--ob-ink2)">
+              Bienvenue dans iNUX · Aperçu rapide au-dessus du dock.
+            </div>
+          </div>
+          <div class="vol-card" id="dsVolCard" style="--p:65%">
+            <b class="vpv" id="dsVolVal">65%</b>
+            <div class="vpt">
+              <div class="vpt-fill"></div>
+              <input type="range" id="dsVolRange" min="0" max="100" value="65" aria-label="Volume">
+            </div>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Glisse verticalement sur la jauge de volume pour tester l'aperçu interactif.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="ecran verrouille widget glw toast inuxbar">
+        <div class="ds-card-top">
+          <h3>Widget Verrouillage, Toast &amp; Barre Démo</h3>
+          <code>.glw .toast #inuxbar</code>
+        </div>
+        <div class="ds-stage col" style="align-items:flex-start">
+          <div class="glw">
+            <em>Prochain rendez-vous</em>
+            <b>Rendez-vous dentiste</b>
+            <span>Jeudi · 14:15</span>
+          </div>
+          <div class="toast-demo">
+            <span>Note supprimée</span>
+            <button type="button">Annuler</button>
+          </div>
+          <div class="inuxbar-demo">
+            <span>Données d'exemple</span>
+            <button type="button">Effacer</button>
+            <button type="button">Mes données</button>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Trois organismes flottants d'overlay présents sur l'écran verrouillé et les pages actives.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 4 · TEMPLATES                                                       -->
+  <!-- =================================================================== -->
+  <section class="ds-section" data-section="templates">
+    <div class="ds-sec-head">
+      <h2><span class="ds-level" style="--lc:var(--pu)">Niveau 4</span> Templates (Mises en page)</h2>
+      <p>Les squelettes de grille CSS qui organisent les organismes sur l'écran, indépendamment du contenu.</p>
+    </div>
+
+    <div class="ds-grid">
+      <article class="ds-card" data-keywords="template bento accueil homel hwr hrow2">
+        <div class="ds-card-top">
+          <h3>Template 1 · Dashboard Bento (Accueil)</h3>
+          <code>.homel / .hwr / .hrow2</code>
+        </div>
+        <div class="ds-stage col">
+          <div class="tpl-bento">
+            <div class="tpl-slot tpl-full"><strong>En-tête .hhead</strong>Bonjour + résumé du jour + date</div>
+            <div class="tpl-slot"><strong>.hweekp</strong>Ta semaine (7 jours)</div>
+            <div class="tpl-slot"><strong>.hrap</strong>Rappels</div>
+            <div class="tpl-slot"><strong>.hfinp (1.9fr)</strong>Finances du mois</div>
+            <div class="tpl-slot"><strong>.hsante (1fr)</strong>Ta santé</div>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Grille asymétrique <code>1.9fr / 1fr</code> sur grand écran, empilée en 1 colonne sur mobile.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="template split master detail fichiers notes taches calendrier">
+        <div class="ds-card-top">
+          <h3>Template 2 · Split Master-Detail</h3>
+          <code>.fx / .ntgr / .tdgr / .calg</code>
+        </div>
+        <div class="ds-stage col">
+          <div class="tpl-split">
+            <div class="tpl-slot"><strong>Colonne gauche</strong>Emplacements / Listes / Notes<br>(218–340 px)</div>
+            <div class="tpl-slot"><strong>Zone principale (1fr)</strong>Barre d'outils + grille, éditeur ou calendrier mensuel</div>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Modèle partagé par 4 pages : Fichiers, Notes, Tâches et Calendrier.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+
+      <article class="ds-card" data-keywords="template analytics onglets finances sante">
+        <div class="ds-card-top">
+          <h3>Template 3 · Analytics + Onglets</h3>
+          <code>.hgrid + .tabbar + .ftab</code>
+        </div>
+        <div class="ds-stage col">
+          <div class="tpl-analytics">
+            <div class="tpl-slot"><strong>.hero</strong>Solde + graphe</div>
+            <div class="tpl-slot"><strong>.tl4</strong>4 tuiles KPI</div>
+            <div class="tpl-slot tpl-full"><strong>.tabbar</strong>Aperçu · Dépenses · Revenus · Épargne · Opérations</div>
+            <div class="tpl-slot tpl-full"><strong>.ftab</strong>Contenu de l'onglet actif</div>
+          </div>
+        </div>
+        <div class="ds-card-foot">
+          <p>Architecture de Finances et Santé : zone héro en haut + tuiles + graphiques détaillés.</p>
+          <button type="button" class="ds-copy">Copier HTML</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 5 · PAGES                                                           -->
+  <!-- =================================================================== -->
+  <section class="ds-section" data-section="pages">
+    <div class="ds-sec-head">
+      <h2><span class="ds-level" style="--lc:var(--r)">Niveau 5</span> Pages &amp; Audit d'<code>index.html</code></h2>
+      <p>Comment les 9 pages actives d'iNUX utilisent ces templates, et quels vestiges peuvent être nettoyés.</p>
+    </div>
+
+    <article class="ds-card wide" data-keywords="pages accueil finances calendrier sante fichiers navigateur taches notes habitudes audit">
+      <div class="ds-card-top">
+        <h3>Cartographie des pages d'iNUX</h3>
+        <code>#pg-* &amp; #gosl</code>
+      </div>
+      <div class="ds-stage" style="padding:0;overflow-x:auto">
+        <table class="ds-pages">
+          <thead>
+            <tr>
+              <th>Page / Écran</th>
+              <th>ID dans <code>index.html</code></th>
+              <th>Template utilisé</th>
+              <th>Organismes principaux</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Écran verrouillé</strong></td><td><code>#gosl</code></td><td>Plein écran 3 rangées</td><td>Horloge + 3 <code>.glw</code> + pill déverrouillage</td><td><span class="pill">Actif</span></td></tr>
+            <tr><td><strong>Accueil</strong></td><td><code>#pg-accueil</code></td><td>Dashboard Bento</td><td><code>#ghl</code>, <code>.hweekp</code>, <code>.hrap</code>, <code>.hfinp</code>, <code>.hsante</code></td><td><span class="pill">Actif</span></td></tr>
+            <tr><td><strong>Finances</strong></td><td><code>#pg-finances</code></td><td>Analytics + Onglets</td><td><code>.hero</code>, <code>.tl4</code>, <code>.tabbar</code>, <code>.ftab</code>, <code>#form</code></td><td><span class="pill">Actif</span></td></tr>
+            <tr><td><strong>Calendrier</strong></td><td><code>#pg-calendrier</code></td><td>Split Master-Detail</td><td><code>.cmonth</code> + <code>.cside</code> + <code>#eform</code></td><td><span class="pill">Actif</span></td></tr>
+            <tr><td><strong>Santé</strong></td><td><code>#pg-sante</code></td><td>Grille Analytics</td><td><code>.hact</code>, <code>.hweek</code>, <code>.htiles</code>, <code>.htrend</code>, <code>#hform</code></td><td><span class="pill">Actif</span></td></tr>
+            <tr><td><strong>Fichiers</strong></td><td><code>#pg-fichiers</code></td><td>Split Master-Detail</td><td><code>.fxside</code>, <code>.fxbar</code>, <code>.fxg/.fxl</code>, aperçu <code>#fxv</code></td><td><span class="pill">Actif</span></td></tr>
+            <tr><td><strong>Navigateur</strong></td><td><code>#pg-navigateur</code></td><td>Fenêtre à onglets</td><td><code>.wbt</code>, <code>.wbbar</code>, <code>.wbm</code></td><td><span class="pill">Actif</span></td></tr>
+            <tr><td><strong>Tâches</strong></td><td><code>#pg-taches</code></td><td>Split Master-Detail</td><td><code>.tdtiles</code>, <code>.tdadd</code>, liste <code>.rr</code></td><td><span class="pill">Actif</span></td></tr>
+            <tr><td><strong>Notes</strong></td><td><code>#pg-notes</code></td><td>Split Master-Detail</td><td>Injecté en JS (<code>#gos-mod-notes</code>)</td><td><span class="pill flat">Injecté JS</span></td></tr>
+            <tr><td><strong>Habitudes</strong></td><td><code>#pg-habitudes</code></td><td>Colonne centrée</td><td>Injecté en JS (<code>#gos-mod-habitudes</code>)</td><td><span class="pill flat">Injecté JS</span></td></tr>
+            <tr><td><strong>Vestiges masqués</strong></td><td><code>.side</code>, <code>.appbar-old</code>, <code>veille</code>, <code>tiktok</code></td><td>—</td><td>Cachés via <code>display:none!important</code> dans <code>#os01</code></td><td><span class="pill neg">À nettoyer</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ds-card-foot">
+        <p>Voir <a href="docs/ATOMIC_DESIGN.md" style="color:var(--ob-blue)">docs/ATOMIC_DESIGN.md</a> pour l'organisation complète et le plan d'évolution.</p>
+      </div>
+    </article>
+  </section>
+
+</div>
+
+<script src="js/components-grid.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+/* ==========================================================================
+   iNUX Design System — 00 · TOKENS (Fondations)
+   ==========================================================================
+   Un "token" est une variable CSS réutilisable (couleurs, rayons, flous,
+   ombres, typographie, courbes d'animation).
+   Dans index.html d'origine, ces valeurs étaient dispersées et redéfinies
+   dans plusieurs blocs <style>. Ici, elles sont centralisées au même endroit.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- 1. Typographie --- */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* --- 2. Palette Obsidian Depth (thème actif 0.2.3) --- */
+  --ob-bg: #030406;
+  --ob-ink: #f3f5f9;
+  --ob-ink2: rgba(236, 240, 248, 0.72);
+  --ob-ink3: rgba(236, 240, 248, 0.5);
+  --ob-blue: #4a95ff;
+  --ob-blue2: #2a7dff;
+  --ob-amber: #ff9a3c;
+  --ob-amber2: #ff8a2a;
+  --ob-green: #34d17a;
+  --ob-red: #ff5a4e;
+
+  /* --- 3. Accents iOS / Sémantiques (alias historiques d'iNUX) --- */
+  --g: #30d158;   --pos: #30d158; --b1: #30d158;
+  --r: #ff453a;   --neg: #ff453a; --red: #ff453a;
+  --bl: #0a84ff;  --b2: #0a84ff;
+  --i: #7d7aff;   --b3: #5e5ce6;
+  --t: #64d2ff;   --b4: #64d2ff;
+  --o: #ff9f0a;   --warn: #ff9f0a;
+  --p: #ff375f;
+  --y: #ffd60a;
+  --pu: #bf5af2;
+  --tq: #66d4cf;
+  --mut: #98989f;
+  --dim: #636366;
+  --ink: #ffffff;
+  --bg: #000000;
+  --pan: #1c1c1e;
+  --pan2: #2c2c2e;
+  --line: #38383a;
+
+  /* --- 4. Surfaces Verre Fumé & Liquid Glass --- */
+  --ob-glass: rgba(12, 14, 20, 0.56);
+  --ob-glass-hi: rgba(255, 255, 255, 0.07);
+  --ob-line: rgba(255, 255, 255, 0.09);
+  --ob-line-hi: rgba(255, 255, 255, 0.16);
+  --ob-blur: blur(22px) saturate(140%);
+
+  --lg-fill: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.13),
+      rgba(255, 255, 255, 0.035) 46%,
+      rgba(255, 255, 255, 0.07)
+    ),
+    rgba(58, 56, 60, 0.4);
+  --lg-blur: blur(14px) saturate(190%) brightness(1.08);
+  --lg-rim: inset 1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.75),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.32),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  --lg-drop: 0 10px 30px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.22);
+
+  /* --- 5. Rayons d'arrondi --- */
+  --ob-r: 22px;      /* Cartes / panneaux principaux */
+  --ob-r-sm: 14px;   /* Petits champs / boutons */
+  --r-pill: 999px;   /* Pilules / dock */
+
+  /* --- 6. Ombres & reflets --- */
+  --ob-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --ob-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* --- 7. Mouvement & Transitions --- */
+  --ob-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+/* Base globale minimale */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--ob-bg);
+  color: var(--ob-ink);
+  font: 15px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ob-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

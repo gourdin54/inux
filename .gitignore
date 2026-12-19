@@ -1,0 +1,10 @@
+# Système & éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs & dépendances éventuelles
+*.log
+node_modules/

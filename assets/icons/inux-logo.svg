@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 298" fill="none">
+  <defs>
+    <linearGradient id="inux-stroke" x1="128" y1="2" x2="128" y2="296" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#87ffd5"/>
+      <stop offset="48%" stop-color="#60cdef"/>
+      <stop offset="100%" stop-color="#336dff"/>
+    </linearGradient>
+    <linearGradient id="inux-fill" x1="128" y1="2" x2="128" y2="296" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3c7269" stop-opacity="0.33"/>
+      <stop offset="48%" stop-color="#245573" stop-opacity="0.33"/>
+      <stop offset="100%" stop-color="#193672" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <path
+    d="M 2.5 206
+       L 2.5 80
+       C 2.5 34, 48 2.5, 105 2.5
+       C 178 2.5, 253 58, 253 148
+       L 253 294
+       L 202.5 233.5
+       L 202.5 145
+       C 202.5 91, 152 62, 104 62
+       C 69 62, 54 83, 54 118
+       L 54 208
+       L 109 223.5
+       L 109 98
+       L 155 154
+       Q 159.5 160, 159.5 168
+       L 159.5 294.5
+       L 63 267.5
+       C 22 256, 2.5 234, 2.5 206 Z"
+    fill="url(#inux-fill)"
+    stroke="url(#inux-stroke)"
+    stroke-width="4.4"
+    stroke-linejoin="round"
+    stroke-linecap="round"/>
+</svg>
