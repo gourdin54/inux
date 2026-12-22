@@ -1790,8 +1790,8 @@ maj();addEventListener('resize',maj);
 })();
 </script>
 <body>
-<div id="gst"><div class="gver" title="Alpha 0.2.3 build · Obsidian Depth"><span>Alpha</span><b>0.2.3</b><span class="gvb">build · Obsidian Depth</span></div><span class="sp"></span><button type="button" class="gq" id="gfind" aria-label="Rechercher" title="Rechercher (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.400 15.400 5 5"/></svg></button><span class="gck" id="gck"></span></div>
-<div id="gosl" hidden role="button" tabindex="0" aria-label="Déverrouiller"><div class="gl1"><p id="gld"></p><time id="glt"></time><h2 id="glh">Bonjour</h2><small id="gls"></small></div><div class="gl2" id="glw"></div><div class="gl3"><i></i><div class="gdev"><span>Building</span><div class="gver big" title="Alpha 0.2.3 build · Obsidian Depth"><span>Alpha</span><b>0.2.3</b></div></div></div></div>
+<div id="gst"><div class="gver" title="Alpha 0.2.4 build · Obsidian Depth"><span>Alpha</span><b>0.2.4</b><span class="gvb">build · Obsidian Depth</span></div><span class="sp"></span><button type="button" class="gq" id="gfind" aria-label="Rechercher" title="Rechercher (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.400 15.400 5 5"/></svg></button><span class="gck" id="gck"></span></div>
+<div id="gosl" hidden role="button" tabindex="0" aria-label="Déverrouiller"><div class="gl1"><p id="gld"></p><time id="glt"></time><h2 id="glh">Bonjour</h2><small id="gls"></small></div><div class="gl2" id="glw"></div><div class="gl3"><i></i><div class="gdev"><span>Building</span><div class="gver big" title="Alpha 0.2.4 build · Obsidian Depth"><span>Alpha</span><b>0.2.4</b></div></div></div></div>
 <div class="wrap">
 <!-- ===== ACCUEIL ===== -->
 <div class="page" id="pg-accueil">
@@ -3604,7 +3604,7 @@ let W0=null,wbId=1;
 const WBG={'':['Guide','Les bases, en quatre pages.',[['Les fichiers','gourd://guide/fichiers','Ouvrir, ranger, retrouver'],['Les raccourcis','gourd://guide/raccourcis','Aller plus vite au clavier'],['La version 0.2','gourd://guide/version','Où en est le système']]],
  fichiers:['Les fichiers','Un clic sélectionne, un double-clic ouvre. Au doigt, un seul appui suffit.',['Le chemin, en haut, est cliquable : reviens directement au dossier voulu.','Un fichier supprimé passe par la corbeille. Tu peux le restaurer.','Une image ou un texte s\'ouvre en aperçu, sans quitter le dossier.']],
  raccourcis:['Les raccourcis','Dans l\'explorateur et le navigateur.',['Ctrl + K : rechercher partout','Alt + ← et Alt + → : page ou dossier précédent, suivant','Espace : aperçu d\'un fichier','F2 : renommer','Suppr : mettre à la corbeille']],
- version:['La version 0.2.3','Alpha 0.2.3, en construction.',['L\'interface tourne aujourd\'hui dans une page web.','Les fichiers sont enregistrés en ligne, et les sites qui l\'acceptent s\'affichent dans le navigateur.','La base Linux est prévue ensuite.','Tout peut encore changer.']]};
+ version:['La version 0.2.4','Alpha 0.2.4, en construction.',['L\'interface tourne aujourd\'hui dans une page web.','Les fichiers sont enregistrés en ligne, et les sites qui l\'acceptent s\'affichent dans le navigateur.','La base Linux est prévue ensuite.','Tout peut encore changer.']]};
 function wbLoad(){if(W0)return W0;try{W0=JSON.parse(localStorage.getItem(WBK)||'null')}catch(e){}if(!W0||!Array.isArray(W0.tabs)||!W0.tabs.length)W0={tabs:[{h:[WBN],n:0}],a:0,fav:WBF.map(x=>[...x]),hist:[]};for(const t of W0.tabs)t.id=wbId++;W0.a=Math.min(Math.max(0,W0.a|0),W0.tabs.length-1);return W0}
 const wbSave=()=>{try{localStorage.setItem(WBK,JSON.stringify(W0))}catch(e){}},wbT=()=>W0.tabs[W0.a],wbU=t=>t.h[t.n];
 const wbHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
