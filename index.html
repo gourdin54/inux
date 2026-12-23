@@ -74,6 +74,19 @@ window.addEventListener('storage',function(e){if(!e.key||e.key.indexOf(PRE)!==0)
 window.inuxLocal={prefixe:PRE,collections:function(){var r=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PRE)===0)r.push(k.slice(PRE.length))}return r}};
 })();
 </script>
+<script>/* Version publique : réglages de la page Confidentialité et des retours.
+   LE NOM SE CHANGE ICI (ligne « nom ») puis « bash public.sh ». Une ligne par réglage : confidentialite.py les lit aussi.
+   retours : mode '' = pas encore branché (bouton « Copier mon message ») ; 'formulaire' = cible est l'adresse https
+   d'un formulaire en ligne ; 'mail' = cible est une adresse mail DÉDIÉE au projet (jamais une adresse perso). */
+window.INUX_CONF={
+  nom:'iNUX',
+  editeur:'Gourd',
+  retoursMode:'mail',
+  retoursCible:'contact.gourd.os@gmail.com',   // adresse publique du projet (23/12)
+  conservation:'12 mois',
+  dateConfidentialite:'23 décembre 2026'
+};
+</script>
 <script>/* iNUX version publique (A4 bloc 2, 17/12/2026) : données d'EXEMPLE pour Calendrier, Tâches et Notes.
    Personnage fictif, dates calculées par rapport à aujourd'hui. Chaque exemple porte demo:1.
    Semé UNE seule fois (clé inux.pub.demo), seulement si les 4 collections sont vides.
@@ -151,14 +164,15 @@ function effacer(){
 }
 function monte(){
   var s=document.createElement('style');
-  s.textContent='#inuxbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;display:flex;align-items:center;gap:8px;padding:6px;border-radius:20px;background:rgba(40,40,44,.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.1);color:#c7c7cc;font:13px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}#inuxbar[hidden]{display:none}#inuxbar span{padding-left:8px}#inuxbar button{border:0;border-radius:14px;padding:6px 12px;background:rgba(255,255,255,.12);color:#fff;font:600 13px/1 inherit;cursor:pointer}#inuxbar button:hover{background:rgba(255,255,255,.22)}#inuxbar [hidden]{display:none}';
+  s.textContent='#inuxbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;display:flex;align-items:center;gap:8px;padding:6px;border-radius:20px;background:rgba(40,40,44,.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.1);color:#c7c7cc;font:13px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}#inuxbar[hidden]{display:none}#inuxbar span{padding-left:8px}#inuxbar button{border:0;border-radius:14px;padding:6px 12px;background:rgba(255,255,255,.12);color:#fff;font:600 13px/1 inherit;cursor:pointer}#inuxbar button:hover{background:rgba(255,255,255,.22)}#inuxbar [hidden]{display:none}#inuxbar{width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box}#inuxbar span,#inuxbar button{white-space:nowrap}@media(max-width:1000px){#inuxbar span{display:none}}@media(max-width:700px){#inuxbar{top:calc(env(safe-area-inset-top,0px) + 44px);gap:5px;padding:5px}#inuxbar button{padding:6px 9px;font-size:12px}}';
   document.head.appendChild(s);
   barre=document.createElement('div');barre.id='inuxbar';barre.hidden=true;
-  barre.innerHTML='<span id="inuxex">Données d\u2019exemple</span><button type="button" id="inuxef">Effacer les exemples</button><button type="button" id="inuxmd">Mes données</button>';
+  barre.innerHTML='<span id="inuxex">Données d\u2019exemple</span><button type="button" id="inuxef">Effacer les exemples</button><button type="button" id="inuxmd">Mes données</button><button type="button" id="inuxav">Donner mon avis</button>';
   var sp=barre.querySelector('#inuxex'),bf=barre.querySelector('#inuxef');
   bEx={get hidden(){return sp.hidden},set hidden(v){sp.hidden=v;bf.hidden=v}};
   bf.onclick=effacer;
   barre.querySelector('#inuxmd').onclick=function(){if(window.inuxDonnees)window.inuxDonnees.ouvre()};
+  barre.querySelector('#inuxav').onclick=function(){if(window.inuxAvis)window.inuxAvis.ouvre()};
   document.body.appendChild(barre);
   setInterval(maj,700);window.addEventListener('hashchange',maj);window.addEventListener('gos:data',maj);maj()
 }
@@ -210,8 +224,14 @@ function ecrire(cols,remplacer){
     Object.keys(cols).forEach(function(c){Object.keys(cols[c]).forEach(function(id){pr.push(db.doc(c+'/'+id).set(cols[c][id]))})});
     return Promise.all(pr)})
 }
+/* tout ce que la page enregistre : la base (inux.pub:*), les copies des modules, le navigateur, l'explorateur, les réglages.
+   Liste explicite : d'autres pages du même domaine partagent ce stockage. Puis rechargement, pour vider aussi la mémoire. */
+var AUTRES=['fin.v1','fin.tab','cal.v1','rap.v1','notes.v1','habitudes.v1','sante.v1','santex.v1','web.v1','fx.v1','fx.view','fx.cloud.init','hub.cover','hub.meteo'];
 function toutEffacer(){
-  return window.claude.use('db').then(function(db){var pr=[];noms().forEach(function(c){Object.keys(lire(c)).forEach(function(id){pr.push(db.doc(c+'/'+id).delete())})});return Promise.all(pr)})
+  Object.keys(localStorage).forEach(function(k){if(k.indexOf('inux.')===0||AUTRES.indexOf(k)>=0)localStorage.removeItem(k)});
+  try{sessionStorage.clear()}catch(e){}
+  localStorage.setItem('inux.pub.demo','1');          /* après un effacement, pas de nouveaux exemples */
+  location.reload()
 }
 /* ---- fenêtre ---- */
 var fen=null,corps=null,pend=null;
@@ -222,7 +242,7 @@ function vue(){
   var pn='';try{pn=localStorage.getItem('inux.pub.prenom')||''}catch(e){}
   corps.innerHTML='<h2>Mes données</h2>'
   +'<p>Ton prénom (facultatif, pour le « Bonjour » de l\u2019Accueil) :</p><div class="ib" style="margin-bottom:14px"><input id="idpn" type="text" maxlength="30" autocomplete="off" placeholder="Prénom" value="'+esc(pn)+'" style="flex:1;min-width:0;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;font:inherit"><button type="button" id="idpb">Enregistrer</button></div>'
-  +'<p>Tout reste dans <b>ce navigateur</b> : rien n\u2019est envoyé sur Internet. Si tu vides les données du navigateur, elles disparaissent. Exporte régulièrement un fichier pour avoir une copie.</p>'
+  +'<p>Tout reste dans <b>ce navigateur</b> : tes données ne sont envoyées à personne. Si tu vides les données du navigateur, elles disparaissent. Exporte régulièrement un fichier pour avoir une copie. <a href="confidentialite.html" target="_blank" rel="noopener" style="color:#64b5ff">Confidentialité</a></p>'
   +'<p class="nm">'+(n?esc(resume(cols)):'Aucune donnée pour le moment.')+'</p>'
   +'<div class="ib"><button type="button" id="idex"'+(n?'':' disabled')+'>Exporter un fichier</button><button type="button" id="idim">Importer un fichier</button><input type="file" id="idfi" accept=".json,application/json" hidden></div>'
   +'<div class="ib dg"><button type="button" id="idtt"'+(n?'':' disabled')+'>Tout effacer</button><button type="button" id="idfm">Fermer</button></div><p class="er" id="iderr" role="status"></p>';
@@ -237,9 +257,9 @@ function vue(){
     var r=new FileReader();r.onload=function(){try{pend=valider(String(r.result));choix()}catch(e){er.className='er';er.textContent=e.message}};
     r.onerror=function(){er.className='er';er.textContent='Lecture du fichier impossible.'};r.readAsText(f)};
   $('idtt').onclick=function(){
-    corps.innerHTML='<h2>Tout effacer ?</h2><p>Tous tes événements, tâches, notes et données de santé seront supprimés de ce navigateur. Pense à exporter d\u2019abord.</p><div class="ib dg"><button type="button" id="idoui">Oui, tout effacer</button><button type="button" id="idnon">Annuler</button></div>';
+    corps.innerHTML='<h2>Tout effacer ?</h2><p>Tout ce qui est enregistré ici sera supprimé : événements, tâches, notes, santé, finances, habitudes, favoris et historique, fichiers créés, réglages. La page se recharge ensuite. Pense à exporter d\u2019abord.</p><div class="ib dg"><button type="button" id="idoui">Oui, tout effacer</button><button type="button" id="idnon">Annuler</button></div>';
     corps.querySelector('#idnon').onclick=vue;
-    corps.querySelector('#idoui').onclick=function(){toutEffacer().then(vue).catch(vue)}}
+    corps.querySelector('#idoui').onclick=toutEffacer}
 }
 function choix(){
   var cols=pend;
@@ -263,6 +283,66 @@ function ouvre(){
   vue()
 }
 window.inuxDonnees={ouvre:ouvre,exporter:exporter,valider:valider};
+})();
+</script>
+<script>/* Version publique : « Donner mon avis ». Rien ne part sans un clic du testeur et aucune donnée iNUX n'est jointe.
+   Réglages (nom, destination) : config-public.js. */
+(function(){
+var C=window.INUX_CONF,fen=null;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function version(){var b=document.querySelector('#gst .gver b');return b?b.textContent.trim():''}
+function technique(){return 'Version '+version()+' · écran '+window.innerWidth+'×'+window.innerHeight+' · '+navigator.userAgent}
+function ferme(){if(fen){fen.remove();fen=null}document.removeEventListener('keydown',touche)}
+function touche(e){if(e.key==='Escape')ferme()}
+function copie(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(txt);
+  return Promise.reject(new Error('presse-papiers indisponible'))
+}
+function style(){
+  if(document.getElementById('inuxavstyle'))return;
+  var s=document.createElement('style');s.id='inuxavstyle';
+  s.textContent='#inuxavis{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#e5e5ea;text-align:left}html.uiz #inuxavis{zoom:var(--uiz,1)}#inuxavis>div{box-sizing:border-box;width:min(480px,calc(100vw / var(--uiz,1) - 32px));max-height:calc(100vh / var(--uiz,1) - 32px);overflow:auto;padding:22px;border-radius:24px;background:rgba(36,36,40,.94);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 60px rgba(0,0,0,.5)}#inuxavis h2{margin:0 0 6px;font-size:22px;color:#fff}#inuxavis p{margin:0 0 12px;color:#aeaeb2}#inuxavis .ty{display:flex;gap:8px;margin:0 0 12px}#inuxavis .ty label{flex:1;text-align:center;padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.08);cursor:pointer;font-weight:600}#inuxavis .ty input{position:absolute;opacity:0;pointer-events:none}#inuxavis .ty input:checked+span{color:#fff}#inuxavis .ty label:has(input:checked){background:#0a84ff}#inuxavis .ty label:has(input:focus-visible){outline:2px solid #fff}#inuxavis textarea{box-sizing:border-box;width:100%;min-height:120px;resize:vertical;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;font:inherit}#inuxavis .tc{display:flex;gap:9px;align-items:flex-start;margin:12px 0 0;cursor:pointer}#inuxavis .tc input{margin:3px 0 0}#inuxavis small{display:block;color:#8e8e93;font-size:12px;overflow-wrap:anywhere}#inuxavis .ib{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#inuxavis button{border:0;border-radius:14px;padding:10px 16px;background:#0a84ff;color:#fff;font:600 14px/1 inherit;cursor:pointer}#inuxavis button.sec{background:rgba(255,255,255,.12)}#inuxavis a{color:#64b5ff}#inuxavis .er{min-height:1.4em;margin:10px 0 0;color:#ff9f0a}#inuxavis .er.ok{color:#30d158}#inuxavis .lk{margin:6px 0 0;font-size:13px}';
+  document.head.appendChild(s)
+}
+var LIEN='<p class="lk"><a href="confidentialite.html" target="_blank" rel="noopener">Ce que deviennent tes données</a></p>';
+function ouvre(){
+  if(fen)return;style();
+  fen=document.createElement('div');fen.id='inuxavis';fen.setAttribute('role','dialog');fen.setAttribute('aria-modal','true');fen.setAttribute('aria-label','Donner mon avis');
+  var box=document.createElement('div');fen.appendChild(box);
+  var nom=esc(C.nom);
+  if(C.retoursMode==='formulaire'&&/^https:\/\//.test(C.retoursCible)){
+    box.innerHTML='<h2>Donner mon avis</h2><p>Un bug, une idée, un truc pas clair ? Dis-moi, même en deux lignes. Le formulaire s\u2019ouvre dans un nouvel onglet, sur un service en ligne. Seul le numéro de version de '+nom+' lui est transmis avec ce que tu écris.</p><div class="ib"><button type="button" id="iavgo">Ouvrir le formulaire</button><button type="button" class="sec" id="iavfm">Fermer</button></div>'+LIEN;
+    box.querySelector('#iavgo').onclick=function(){var u=C.retoursCible;window.open(u+(u.indexOf('?')<0?'?':'&')+'version='+encodeURIComponent(version()),'_blank','noopener');ferme()};
+  }else{
+    var mail=C.retoursMode==='mail'&&/^[^@\s?&]+@[^@\s?&]+\.[a-z]+$/i.test(C.retoursCible);
+    box.innerHTML='<h2>Donner mon avis</h2><p>Un bug, une idée, un truc pas clair ? Dis-moi, même en deux lignes. Tes données '+nom+' ne sont pas jointes.</p>'
+    +'<div class="ty" role="radiogroup" aria-label="Type de retour"><label><input type="radio" name="iavt" value="Bug" checked><span>Un bug</span></label><label><input type="radio" name="iavt" value="Idée"><span>Une idée</span></label><label><input type="radio" name="iavt" value="Autre"><span>Autre</span></label></div>'
+    +'<textarea id="iavm" maxlength="1500" aria-label="Ton message" placeholder="Qu\u2019est-ce que tu faisais, et qu\u2019est-ce qui s\u2019est passé ?"></textarea>'
+    +'<label class="tc"><input type="checkbox" id="iavc" checked><span>Joindre ces infos techniques<small>'+esc(technique())+'</small></span></label>'
+    +'<div class="ib"><button type="button" id="iavgo">'+(mail?'Envoyer par mail':'Copier mon message')+'</button>'+(mail?'<button type="button" class="sec" id="iavcp">Copier</button>':'')+'<button type="button" class="sec" id="iavfm">Fermer</button></div>'
+    +(mail?'<p class="lk">Rien ne s\u2019ouvre ? Clique « Copier » et envoie-le à <b>'+esc(C.retoursCible)+'</b>.</p>':'')
+    +'<p class="er" id="iaver" role="status"></p>'+LIEN;
+    var $=function(i){return box.querySelector('#'+i)},er=$('iaver');
+    var texte=function(){var m=$('iavm').value.trim();if(!m){er.className='er';er.textContent='Écris d\u2019abord ton message.';$('iavm').focus();return null}
+      var t=box.querySelector('input[name=iavt]:checked').value;return{t:t,c:m+($('iavc').checked?'\n\n---\n'+technique():'')}};
+    var copier=function(){var x=texte();if(!x)return;copie('['+x.t+'] '+C.nom+'\n\n'+x.c).then(function(){er.className='er ok';er.textContent=mail?'Copié. Colle-le dans un mail à '+C.retoursCible+'.':'Copié. L\u2019envoi direct n\u2019est pas encore branché.'}).catch(function(){er.className='er';er.textContent='Copie impossible : sélectionne le texte à la main.'})};
+    if(mail){$('iavcp').onclick=copier;
+      /* un lien mailto trop long est coupé ou ignoré par certains logiciels : on copie alors le message, à coller dans le mail */
+      $('iavgo').onclick=function(){var x=texte();if(!x)return;
+        var debut='mailto:'+C.retoursCible+'?subject='+encodeURIComponent('['+x.t+'] '+C.nom)+'&body=',lien=debut+encodeURIComponent(x.c);
+        var ouvrir=function(u,msg){location.href=u;er.className='er ok';er.textContent=msg};
+        if(lien.length<=1900){ouvrir(lien,'Ton logiciel de mail doit s\u2019ouvrir.');return}
+        copie(x.c).then(function(){ouvrir(debut+encodeURIComponent('(Colle ton message ici : Ctrl+V)'),'Message long : il est copié, colle-le dans le mail.')})
+          .catch(function(){er.className='er';er.textContent='Message trop long pour le mail : sélectionne-le et copie-le à la main.'})}}
+    else $('iavgo').onclick=copier;
+  }
+  box.querySelector('#iavfm').onclick=ferme;
+  document.body.appendChild(fen);
+  fen.addEventListener('mousedown',function(e){if(e.target===fen)ferme()});document.addEventListener('keydown',touche);
+  /* les raccourcis clavier de la page ne doivent pas réagir à ce qu'on tape ici */
+  fen.addEventListener('keydown',function(e){if(e.key!=='Escape')e.stopPropagation()})
+}
+window.inuxAvis={ouvre:ouvre};
 })();
 </script>
 
