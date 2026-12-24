@@ -964,6 +964,8 @@ svg.mini text{font-size:10px;fill:#8e8e93;font-weight:600}
 .wev::before{content:"";position:absolute;left:4px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--c)}
 .wev small{font-size:11px;font-weight:700;color:var(--c);white-space:nowrap}
 .wev span{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:761px){html:not(.uicompact) #pg-accueil .wev span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word}}
+@media(min-width:761px){html.uicompact #pg-accueil .wev:only-child span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word}}
 .wmore{font-size:12px;font-weight:600;color:#8e8e93;padding:3px;border-radius:10px;background:rgba(255,255,255,.06)}
 .wnone{flex:1;margin:auto;width:14px;height:2px;max-height:2px;border-radius:2px;background:rgba(255,255,255,.12)}
 .wempty{grid-column:1/-1;text-align:center;color:#8e8e93;font-size:13px;padding:2px 0 4px}
@@ -1310,6 +1312,7 @@ body::after{background:radial-gradient(120% 90% at 50% 0%,rgba(0,0,0,0) 30%,rgba
 @media(max-width:560px){.tl .s2{display:none}}
 .bigdon .aleg{width:100%;margin-top:6px}
 .bigdon .aleg div{grid-template-columns:10px minmax(0,1fr) auto 34px;gap:8px;font-size:14px}
+.aleg div.mut,.bigdon .aleg div.mut{display:block}
 
 /* ===== typographie unifiée ===== */
 body,button,input,select,textarea,svg text{font-family:var(--font)}
@@ -1344,7 +1347,7 @@ svg text{font-variant-numeric:tabular-nums}
 .fbt{background:rgba(255,255,255,.08)!important}
 @media(min-width:1101px){#rtiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:1100px){#rtiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.out{color:rgba(255,120,110,.86)!important}
+b.out{color:rgba(255,120,110,.86)!important}
 
 /* ===== Jeux vidéo ===== */
 .jgr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
@@ -2517,7 +2520,9 @@ function scrubPointer(e){const o=minis.hbal,svg=$('hbal');if(!o||!o.days||!o.geo
   if(k!='ArrowLeft'&&k!='ArrowRight'&&k!='Home'&&k!='End')return;e.preventDefault();
   let j=pts.indexOf(scrubI);if(j<0)j=pts.length-1;
   j=k=='ArrowLeft'?Math.max(0,j-1):k=='ArrowRight'?Math.min(pts.length-1,j+1):k=='Home'?0:pts.length-1;scrubAt(pts[j])})}
+const chartVide=(W,H,t)=>`<text x="${W/2}" y="${H/2+4}" text-anchor="middle" style="fill:#8e8e93;font-size:12px">${t}</text>`;
 function drawMini(id){const svg=$(id),o=minis[id];if(!svg||!o)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);if(o.fn){svg.innerHTML=o.fn(W,H);return}
+ if(o.v&&!o.v.some(x=>x)&&!(o.days&&o.days.some(d=>d.ops.length))){o.geo=null;svg.innerHTML=chartVide(W,H,'Rien ce mois-ci');return}
  const v=o.v,n=o.n,bt=o.big?16:2,tp=4,mx=Math.max(...v,0),mn=Math.min(...v,0),rg=mx-mn||1;const X=i=>n>1?i/(n-1)*(W-4)+2:W/2,Y=x=>tp+(mx-x)/rg*(H-tp-bt);
  const pts=v.map((x,i)=>[X(i),Y(x)]);let d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');const g='g'+(++gid);
  let s=`<defs><linearGradient id="${g}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${o.c}" stop-opacity=".35"/><stop offset="1" stop-color="${o.c}" stop-opacity="0"/></linearGradient></defs>`;
@@ -2615,6 +2620,7 @@ function render(){
 function drawLine(){const svg=$('line'),W=svg.clientWidth,H=200;if(!W||!lineData)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const {m,dim,elapsed}=lineData,l=40,r=6,t=8,b=20,cw=W-l-r,ch=H-t-b;let cum=0;const pts=[];
  for(let d=1;d<=elapsed;d++){cum+=m.byDay[d]||0;pts.push([d,cum])}
+ if(!cum&&!(budget>0)){svg.innerHTML=chartVide(W,H,'Aucune dépense ce mois');return}
  const mx=Math.max(1,cum,budget||0,...Object.values(m.byDay));const X=d=>l+(d-.5)/dim*cw,Y=v=>t+ch-v/mx*ch;let s='';
  for(const g of [0,.5,1]){const y=Y(mx*g);s+=`<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" stroke="#2c2c2e"/><text x="${l-6}" y="${y+3}" text-anchor="end">${esc(short(mx*g))}</text>`}
  const bw=Math.max(1,cw/dim*.55);for(let d=1;d<=dim;d++){const v=m.byDay[d]||0;if(v)s+=`<rect x="${X(d)-bw/2}" y="${Y(v)}" width="${bw}" height="${t+ch-Y(v)}" fill="var(--b4)" opacity=".55"><title>${d} : ${esc(eur.format(v))}</title></rect>`}
@@ -3666,7 +3672,7 @@ function gLock(){const d=new Date(),hm=p2(d.getHours())+':'+p2(d.getMinutes()),t
  W.push(['À faire'+(R.length?' · '+R.length:''),'','',R.length?'<ul class="glr">'+R.slice(0,2).map(r=>`<li><button type="button" class="glchk" data-rid="${esc(r.id)}" aria-label="Terminer : ${esc(r.title)}"></button><span>${esc(r.title)}</span>${r.date==td&&r.time?'<i>'+r.time.replace(':','h')+'</i>':r.date&&r.date<td?'<i class="late">en retard</i>':''}</li>`).join('')+'</ul>':'<div class="glr0">Rien à faire</div>','glw-r',`<div class="glri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="17" r="1.6"/><path d="M9 7h10M9 12h10M9 17h10"/></svg></div>`]);
  const H=hday(td),st=hv(H,'steps')||0;W.push(['Activité',hfmt('steps',st)+' pas',hv(H,'walk')!=null?hfmt('walk',H.walk)+' km parcourus':'aujourd\'hui',`<svg class="gr" viewBox="0 0 120 120">${ringsSVG([(hv(H,'act')||0)/hgoal(H),st/HMK.steps.goal,(hv(H,'walk')||0)/HMK.walk.goal])}</svg>`]);
  {const cd=n?new Date(n.d+'T12:00:00'):d,tm=n&&!n.e.allDay&&n.e.start,mn=n&&n.d==td&&tm?(+n.e.start.slice(0,2)-d.getHours())*60+ +n.e.start.slice(3)-d.getMinutes():null;
-  W.push(['Calendrier',n?n.e.title:'Rien de prévu',n?(n.d==td?'Aujourd\'hui':relDay(n.d))+(tm?' · '+n.e.start.replace(':','h'):'')+(mn!=null?' · dans '+(mn<60?mn+' min':Math.floor(mn/60)+' h'+(mn%60?' '+p2(mn%60):'')):''):'7 prochains jours',`<div class="glcal" aria-hidden="true"><i>${DJ[cd.getDay()]}</i><b>${cd.getDate()}</b></div>`,'glw-c'])}
+  W.push(['Calendrier',n?n.e.title:'Rien de prévu',n?[n.d!=td?relDay(n.d):tm?'':'Aujourd\'hui',tm?n.e.start.replace(':','h'):''].filter(Boolean).join(' · ')+(mn!=null?' · dans '+(mn<60?mn+' min':Math.floor(mn/60)+' h'+(mn%60?' '+p2(mn%60):'')):''):'7 prochains jours',`<div class="glcal" aria-hidden="true"><i>${DJ[cd.getDay()]}</i><b>${cd.getDate()}</b></div>`,'glw-c'])}
  $('glw').innerHTML=W.map(([a,b,c,x,k,g])=>`<div class="glw ${k||''}">${g||''}<em>${a}</em>${b?`<b>${esc(b)}</b>`:''}${c?`<span>${esc(c)}</span>`:''}${x||''}</div>`).join('')}
 window.gRapDone=(id,el)=>{const r=raps.find(x=>x.id==id);if(!r||r.done)return;if(el){el.classList.add('on');const li=el.closest('li');if(li)li.classList.add('going')}setTimeout(()=>{rput({...r,done:true,doneAt:Date.now()});toast('Rappel terminé',()=>rput(r));gLock()},450)};
 function gOpen(){const g=$('gosl');if(g.hidden||g.classList.contains('out'))return;g.classList.add('out');try{sessionStorage.setItem('gos.in','1')}catch(e){}setTimeout(()=>{g.hidden=true;g.classList.remove('out')},600)}
@@ -4103,7 +4109,7 @@ const C='#30d158',K='habitudes',LS='habitudes.v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css=`
 #pg-habitudes{--hc:${C}}
-.hbwrap{display:grid;gap:14px;max-width:860px}
+.hbwrap{display:grid;gap:14px}
 .hbsum{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:16px}
 .hbring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;background:conic-gradient(${C} calc(var(--p)*1%),rgba(255,255,255,.1) 0);display:grid;place-items:center}
 .hbring b{width:50px;height:50px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums}
@@ -4677,6 +4683,22 @@ html.ob-home,html.ob-all{background:var(--ob-bg)}
 .rchk,.glchk,.ipr .ck{transition:transform .18s cubic-bezier(.2,.9,.3,1.4),background .2s,border-color .2s}
 .rchk:active,.glchk:active,.ipr .ck:active{transform:scale(.85)}
 @media (prefers-reduced-motion:reduce){.page,.page .pan,.toast.on{animation:none!important}.page :is(.htile,.tl,.sbox[data-lgo]):hover{transform:none}}
+/* voile du haut (PC) : n'apparaît que quand la page est défilée ; les onglets collants passent juste dessous */
+@media(min-width:761px){
+ html::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(68px * var(--uiz,1));z-index:5;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;
+  background:linear-gradient(rgba(9,10,13,.94),rgba(9,10,13,.8) 60%,rgba(9,10,13,0));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+ html.obscroll::after{opacity:1;visibility:visible}
+ html body .tabbar{top:52px!important}
+}
+/* boutons d'action principaux : verre fumé bleu (Obsidian Depth) au lieu du blanc plein */
+html body .fab,html body .btn.pri,html body .btn.wide{background:linear-gradient(180deg,rgba(74,149,255,.42),rgba(42,125,255,.24)),#0d1017!important;color:#fff!important;border:1px solid rgba(130,182,255,.46)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 26px rgba(0,0,0,.42),0 0 18px rgba(42,125,255,.16)!important}
+html body .fab svg{stroke:#fff}
+html body .fab:hover,html body .btn.pri:hover,html body .btn.wide:hover{filter:brightness(1.18)}
+/* écrans étroits, version publique : la barre « Mes données » passe sous la ligne d'état au lieu de recouvrir le titre */
+@media(max-width:980px){
+ html body #inuxbar{position:absolute!important;top:calc(env(safe-area-inset-top,0px) + 46px)!important;white-space:nowrap}
+ html body:has(#inuxbar:not([hidden])) #gst{margin-bottom:52px}
+}
 </style>
 <style id="echelle">/* Échelle de l'interface (22/12/2026, chantier « bugs d'affichage »), calculée par js/echelle.js dans --uiz.
    Chaque élément listé est à la racine de la page : ne jamais ajouter un élément contenu dans un autre de la liste (il serait agrandi deux fois). */
@@ -5138,6 +5160,9 @@ window.inux022={pwOpen,aiOpen,dkShow,stPaint};
  window.addEventListener('hashchange',function(){setTimeout(up,0);setTimeout(up,400)});up();setTimeout(up,500)})();
 
 (function(){var r=function(){try{if(typeof gHead==='function')gHead()}catch(e){}};window.addEventListener('gos:data',function(){r();setTimeout(r,350);setTimeout(r,1300)});[600,1500,3500].forEach(function(t){setTimeout(r,t)})})();
+/* voile en haut de l'écran dès qu'une page est défilée, pour que le texte ne passe plus sous les boutons */
+(function(){var h=document.documentElement,v=function(){h.classList.toggle('obscroll',window.scrollY>24)};
+ window.addEventListener('scroll',v,{passive:true});window.addEventListener('hashchange',function(){setTimeout(v,60)});v()})();
 </script>
 <script>/* 0.2 : tout est lu, on affiche (après l'écran verrouillé) */setTimeout(function(){document.documentElement.classList.add('inxr')},0)</script>
 </body>
